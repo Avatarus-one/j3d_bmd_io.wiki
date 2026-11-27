@@ -17,7 +17,6 @@ Press **Export J3D Animations** button in the **Animations** panel. `File > Expo
 * **Create .arc hierarchy**: when enabled, BCK files go to `bck`, BLK files to `blk` and BTP files to `btp` subfolders, which are created automatically.
 * The list shows every mesh of the scene with its animations.
 * **Shape Keys** list is shown when the selected mesh has BLK data in it's exported animation. Shape key selection is shared by all animations of the mesh; hidden `orig` track is recalculated automatically.
-* BTP is written from the material animation track; each material entry keeps its full texture-index sequence.
 
 ### Sampling
 
@@ -35,8 +34,9 @@ Imported BMDs use their original joint, so bones added or removed later do not m
 * Joints with a non-uniform rest scale are handled: the stored joint-local transform is used for unchanged bones, so the animation is not scaled twice. In Maya mode a joint that does not inherit its parent's scale gets `Inherit Scale: None` on its bone. Negative joint scales are preserved.
 * A Blender pose bone cannot store the shear produced by rotating a non-uniformly scaled joint. Such channels are approximated (the importer/exporter reports a warning); unchanged bones and uniform scales are exact.
 
-## Material Animation preview (BTP)
+## Material animations
 
-BTP swaps the image of the material's `bmd_tex<N>` Image Texture node. The animated value is **Material > J3D (BMD) Material > Material Animation > Texture Index**.
+* BTP entries are matched to materials by name (automatic .001 suffix is stripped both on import and export); a file can be imported only when all of its materials exist on the target model.
+* BTP animation swaps the image of the material's `tex<N>` Image Texture node. The animated value is **Material > BMD Material > Material Animation > Texture Index**.
 
 [Home](Home)
