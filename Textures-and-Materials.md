@@ -60,4 +60,8 @@ Some texture slots in stage and character models contain no image data and no ma
 * *Reset Shader* drops the imported shader and removes the still-unused slots the import appended.
 * **Material Animation** box: **Add Track** allows adding material animation tracks (currently BTP *Texture Index* only).
 
+## Limitations
+
+* **BMWR / BMWE models**: are modified at runtime, the game replaces the material's render mode with **Cutout**, Alpha Ref = 128 and adds one more texgen and TEV stage to every material for warp effect, so the material's own Render Mode selected in Blender has no effect in the game.
+
 [Home](Home)
