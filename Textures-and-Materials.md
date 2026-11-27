@@ -63,5 +63,6 @@ Some texture slots in stage and character models contain no image data and no ma
 ## Limitations
 
 * **BMWR / BMWE models**: are modified at runtime, the game replaces the material's render mode with **Cutout**, Alpha Ref = 128 and adds one more texgen and TEV stage to every material for warp effect, so the material's own Render Mode selected in Blender has no effect in the game.
+* EEVEE sorts transparent surfaces per object, so models with many translucent materials may render in the wrong order. The **Dithered Translucency** checkbox in the *Utility* section switches every material whose shader or **Render Mode** is *Translucent* to the *Dithered* surface method.
 
 [Home](Home)
