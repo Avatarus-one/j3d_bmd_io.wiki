@@ -7,7 +7,6 @@ Imports and exports Nintendo J3D models (`.bmd`, `.bdl` read-only), joint animat
 * [Installation](Installation)
 * [Models](Models)
 * [Textures and Materials](Textures-and-Materials)
-* [Materials](Materials)
 * [Shape Keys](Shape-Keys)
 * [Animations](Animations)
 * [Collision](Collision)
