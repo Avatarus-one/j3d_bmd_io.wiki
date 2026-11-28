@@ -51,13 +51,17 @@ Dusklight resolves external textures from the archive's file table. It replaces 
 
 Some texture slots in stage and character models contain no image data and no matching external file: their data offset in the TEX1 header is 0 and the game fills the slot at runtime (for example texture pattern animations). The importer detects them, creates a grey placeholder image and ticks **External Texture** in the image panel. The exporter writes them back as header-only entries (data offset 0). Never untick the option for such an image unless you really want to ship a fixed texture there - otherwise the game shows the embedded picture instead of the runtime one.
 
+# Materials
+
+* Copying a BMD material gives the copy its own MAT3 data. Shader edits, texture changes and shader presets on one copy does not affect the other, and the copy exports under its own material name.
+* Assigning a material to another model keeps its shader. If the **Textures** don't match, it will create a copy with different texture indices. Missing textures become empty slots; if they exist on another model, a dialog lets you choose which to transfer. Changing the order of **Textures** list while having a shared material will also create a copy of it to avoid reordering it for other models.
+
 ## Material tab -> *BMD Material*
 
 * The **Textures** box in *BMD Material* section lists the material's texture slots and lets you change, add or remove textures used by this material.
 * **Create BMD Material** builds the preview nodes for a custom material. The button opens a menu with the render variants: *Opaque*, *Cutout* and *Translucent*. New materials become simple unlit texture previews; replace them with exported shaders.
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
-* *Import Shader* reads `json` shader file, and replaces the original shader with a custom one. Matched textures are resolved automatically. Textures the model does not have are added as empty slots; import missing textures or reassign slots.
-* *Reset Shader* drops the imported shader and removes the still-unused slots the import appended.
+* *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
 * **Material Animation** box: **Add Track** allows adding material animation tracks (currently BTP *Texture Index* only).
 
 ## Limitations
