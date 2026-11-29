@@ -53,16 +53,17 @@ Some texture slots in stage and character models contain no image data and no ma
 
 # Materials
 
-* Copying a BMD material gives the copy its own MAT3 data. Shader edits, texture changes and shader presets on one copy does not affect the other, and the copy exports under its own material name.
-* Assigning a material to another model keeps its shader. If the **Textures** don't match, it will create a copy with different texture indices. Missing textures become empty slots; if they exist on another model, a dialog lets you choose which to transfer. Changing the order of **Textures** list while having a shared material will also create a copy of it to avoid reordering it for other models.
+* Copying a BMD material gives the copy its own MAT3 data. Shader edits, texture changes and shader presets on one copy does not affect the other, and the copy exports under its own material name. Material animation tracks belong to the original: a copy loses its **Texture Index** fields and action assignment, while the original keeps its keys.
+* Assigning a material to another model keeps its shader. If it has material animation tracks, the target model always gets a copy without those tracks, even when the **Textures** match. Meshes that share one armature are one model and may keep a single material when its textures match that armature; different models always get separate copies. If the textures don't match, the copy also gets different texture indices. Missing textures become empty slots; if they exist on another model, a dialog lets you choose which to transfer. After all textures are transferred and the copy's texture indices match the original, the copy is replaced by the original in every slot; the unused copy datablock is purged on the next load. This is not done immediately because Blender 4.5 can crash in its icon-preview job when a material is removed while that job is running. The copy stays only if the original has animation tracks and the models have different armatures. Changing the order of **Textures** list while having a shared material will also create a copy of it to avoid reordering it for other models.
 
 ## Material tab -> *BMD Material*
 
-* The **Textures** box in *BMD Material* section lists the material's texture slots and lets you change, add or remove textures used by this material.
 * **Create BMD Material** builds the preview nodes for a custom material. The button opens a menu with the render variants: *Opaque*, *Cutout* and *Translucent*. New materials become simple unlit texture previews; replace them with exported shaders.
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
 * *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
-* **Material Animation** box: **Add Track** allows adding material animation tracks (currently BTP *Texture Index* only).
+* The **Textures** box in *BMD Material* section lists the material's texture slots and lets you change, add or remove textures used by this material.
+* **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot.
+* Removing a track with also deletes that slot's keys from every animation of the material.
 
 ## Limitations
 

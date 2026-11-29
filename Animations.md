@@ -24,7 +24,7 @@ Exported animations are sampled over its action range, converted back to joint-l
 
 ## Animation list
 
-The **Animations** section in the J3D sidebar lists the clips of the active mesh/armature. BCK, BLK and BTP files with the same base name are combined into one clip. Selecting a clip applies its range and assigns its armature, shape-key and material actions, so new keyframes are written to the selected clip. Switching to another mesh/armature also applies that target's active clip range.
+The **Animations** section in the J3D sidebar lists the clips of the active mesh/armature. BCK, BLK and BTP files with the same base name are combined into one clip. Selecting a clip applies its range and assigns its armature, shape-key and material actions, so new keyframes are written to the selected clip. Switching to another mesh/armature also applies that target's active clip range. Duplicating an imported mesh with its armature retargets the clip list to the new objects and gives it independent action copies.
 
 ## BCK
 
@@ -37,6 +37,8 @@ Imported BMDs use their original joint, so bones added or removed later do not m
 ## Material animations
 
 * BTP entries are matched to materials by name (automatic .001 suffix is stripped both on import and export); a file can be imported only when all of its materials exist on the target model.
-* BTP animation swaps the image of the material's `tex<N>` Image Texture node. The animated value is **Material > BMD Material > Material Animation > Texture Index**.
+* Every BTP entry stores the material texture slot (`texNo`) it drives, so one material can animate several textures through several entries. The importer creates one **Texture Index** track per slot.
+* BTP animation swaps the image of the material's `tex<N>` Image Texture node. The **Texture Index** dropdown shows the texture used at the current frame; the **Slot** dropdown next to it is the material texture slot (`texNo`).
+* **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a track for that slot.
 
 [Home](Home)

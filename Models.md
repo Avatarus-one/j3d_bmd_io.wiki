@@ -1,8 +1,24 @@
 # Models
 
-1. **Import** with **Convert Units** enabled (default): the model is scaled to `0.01` (100 J3D units = 1 m). You get an armature (one bone per joint), materials and images. **Import Shape Keys** scans the model folder and its sibling `bls` folder for the BLS that matches the imported mesh. **Import Animations** imports every BCK and BTP found in the model folder and the sibling `bck` / `btp` folders, plus BLK from `blk` when the BLS shape keys were imported successfully. BCK import is skipped for static one-joint models when the only bone is named like the mesh or is `world_root`. The model is always imported as one mesh object whose vertices keep the original BMD `VTX1` position order (`vertex i` is source position `i`).
-2. Edit meshes / textures. Append new bones rather than re-ordering existing ones; reordering is supported, but it changes joint indices (external files that address joints by index must follow).
-3. **Export** with the armature and meshes selected (*Selected Only*). **Convert Units** defaults to the model's `bmd_scale`; when enabled the export writes J3D units back.
+1. **Import**
+
+   **Convert Units**: the model is scaled to `0.01` (100 J3D units = 1 m).
+   * **Bone Orientation** defines each bone's local frame. **X-forward (nicer bones)** rotates the rest frame so the bone Y follows the joint X (Maya-style). **Joint axes (exact)** keeps the J3D joint axes, so pose channels map directly to joint-local axes, but bones no longer follow Blender's Y-along-bone convention.
+   * **Import Meshes** imports the armature and mesh.
+   * **Import Shaders** builds the full TEV preview; turning it off creates simple unlit texture previews. Such materials stay simple on BMD export unless a shader is imported into them.
+   * **Import Shape Keys** scans the model folder and its sibling `bls` folder for the BLS that matches the imported mesh.
+   * **Import Animations** imports every BCK and BTP found in the model folder and the sibling `bck` / `btp` folders, plus BLK from `blk` when the BLS shape keys were imported successfully. BCK import is skipped for static one-joint models when the only bone is named like the mesh or is `world_root`. 
+   * The model is imported as one mesh object whose vertices keep the original BMD `VTX1` position order (`vertex i` is source position `i`).
+
+2. **Edit meshes / textures**
+
+   * Append new bones rather than re-ordering existing ones; reordering is supported, but it changes joint indices (external files that address joints by index must follow).
+
+3. **Export**
+
+   * **Export** with the armature or mesh selected (*Selected Only*).
+   * **Convert Units** defaults to the model's `bmd_scale`; when enabled the export writes J3D units back.
+
 
 ## BMD detection and custom meshes
 
