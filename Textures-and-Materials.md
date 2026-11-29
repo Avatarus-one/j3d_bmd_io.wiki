@@ -62,8 +62,10 @@ Some texture slots in stage and character models contain no image data and no ma
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
 * *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
 * The **Textures** box in *BMD Material* section lists the material's texture slots and lets you change, add or remove textures used by this material.
-* **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot.
-* Removing a track with also deletes that slot's keys from every animation of the material.
+* **Shader Colors** edits the active shader's MAT3 colours: *Material Color*, the TEV colour registers **C0-C3** and the constant colours **K0-K3**.
+* **Shader Matrices** edits the texture matrices used by the shader: **Location X/Y**, **Rotation** and **Scale X/Y**. An edit updates both the MAT3 data and the preview nodes.
+* **Material Animation** lists animation tracks of the material. **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot.
+* Removing a track with also deletes its keys from every animation of the material.
 
 ## Limitations
 
