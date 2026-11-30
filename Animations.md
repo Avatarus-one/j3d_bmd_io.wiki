@@ -1,20 +1,21 @@
-# Animations (.bck / .blk / .btp)
+# Animations (.bck / .blk / .btp / .bpk)
 
 ## Import
 
-Animations can be imported by pressing **Import J3D Animations** button in the **Animations** panel. The file browser accepts `.bck`, `.blk` and `.btp` and opens an import dialog:
+Animations can be imported by pressing **Import J3D Animations** button in the **Animations** panel. The file browser accepts `.bck`, `.blk`, `.btp` and `.bpk` and opens an import dialog:
 
 * The list shows the animation type and the status;
 * **BCK: Allow fewer joints** allows import of BCK animations that animate fewer joints than the targeted BMD model; the remaining joints stay at rest.
-* `Already imported` is evaluated per target. Such files can be checked again to re-import them; only that file's BCK, BLK or BTP track is replaced, while the other formats in the same clip are kept;
+* `Already imported` is evaluated per target. Such files can be checked again to re-import them; only that file's BCK, BLK, BTP or BPK track is replaced, while the other formats in the same clip are kept;
 * The **BLS File** field is shown only when a BLK file is present in the list. Tracks are named from the BLS keys; without a usable BLS they are assigned in shape key order of the mesh. Missing BLS keys are imported on confirm (duplicate and conflicting keys are skipped).
 * BTP files target material names and store global TEX1 indices. A file is importable when all of its materials exist on the selected BMD model.
+* BPK files also target material names and animate the MAT3 material colour (RGBA). They use the same material compatibility rule as BTP.
 
 ## Export
 
-Press **Export J3D Animations** button in the **Animations** panel. `File > Export > J3D Animations (.bck/.blk/.btp)` opens the same dialog.
+Press **Export J3D Animations** button in the **Animations** panel. `File > Export > J3D Animations (.bck/.blk/.btp/.bpk)` opens the same dialog.
 
-* **Create .arc hierarchy**: when enabled, BCK files go to `bck`, BLK files to `blk` and BTP files to `btp` subfolders, which are created automatically.
+* **Create .arc hierarchy**: when enabled, BCK files go to `bck`, BLK files to `blk`, BTP files to `btp` and BPK files to `bpk` subfolders, which are created automatically.
 * The list shows every mesh of the scene with its animations.
 * **Shape Keys** list is shown when the selected mesh has BLK data in it's exported animation. Shape key selection is shared by all animations of the mesh; hidden `orig` track is recalculated automatically.
 
@@ -24,7 +25,7 @@ Exported animations are sampled over its action range, converted back to joint-l
 
 ## Animation list
 
-The **Animations** section in the J3D sidebar lists the clips of the active mesh/armature. BCK, BLK and BTP files with the same base name are combined into one clip. Selecting a clip applies its range and assigns its armature, shape-key and material actions, so new keyframes are written to the selected clip. Switching to another mesh/armature also applies that target's active clip range. Duplicating an imported mesh with its armature retargets the clip list to the new objects and gives it independent action copies.
+The **Animations** section in the J3D sidebar lists the clips of the active mesh/armature. BCK, BLK, BTP and BPK files with the same base name are combined into one clip only when their duration and loop mode also match. Selecting a clip applies its range and assigns its armature, shape-key and material actions, so new keyframes are written to the selected clip. Switching to another mesh/armature also applies that target's active clip range. Duplicating an imported mesh with its armature retargets the clip list to the new objects and gives it independent action copies.
 
 ## BCK
 
@@ -39,6 +40,6 @@ Imported BMDs use their original joint, so bones added or removed later do not m
 * BTP entries are matched to materials by name (automatic .001 suffix is stripped both on import and export); a file can be imported only when all of its materials exist on the target model.
 * Every BTP entry stores the material texture slot (`texNo`) it drives, so one material can animate several textures through several entries. The importer creates one **Texture Index** track per slot.
 * BTP animation swaps the image of the material's `tex<N>` Image Texture node. The **Texture Index** dropdown shows the texture used at the current frame; the **Slot** dropdown next to it is the material texture slot (`texNo`).
-* **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a track for that slot.
+* **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot. **Material Color** adds a BPK track.
 
 [Home](Home)
