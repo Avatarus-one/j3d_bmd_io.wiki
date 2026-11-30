@@ -61,6 +61,7 @@ Some texture slots in stage and character models contain no image data and no ma
 * **Create BMD Material** builds the preview nodes for a custom material. The button opens a menu with the render variants: *Opaque*, *Cutout* and *Translucent*. New materials become simple unlit texture previews; replace them with exported shaders.
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
 * *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
+* **Rebuild Material** regenerates the preview node graph from the active shader data without changing the stored MAT3 values or the material's texture slots. Use it to refresh a material whose preview nodes were created by an older add-on version or when the material is broken.
 * The **Textures** box in *BMD Material* section lists the material's texture slots and lets you change, add or remove textures used by this material.
 * **Shader Colors** edits the active shader's MAT3 colours: *Material Color*, the TEV colour registers **C0-C3** and the constant colours **K0-K3**.
 * **Shader Matrices** edits the texture matrices used by the shader: **Location X/Y**, **Rotation** and **Scale X/Y**. An edit updates both the MAT3 data and the preview nodes.
