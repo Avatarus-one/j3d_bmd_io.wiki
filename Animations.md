@@ -4,7 +4,7 @@
 
 Animations can be imported by pressing **Import J3D Animations** button in the **Animations** panel. The file browser accepts `.bck`, `.blk`, `.btp` and `.bpk` and opens an import dialog:
 
-* The list shows the animation type and the status;
+* The list shows the animation type, its length and the status;
 * **BCK: Allow fewer joints** allows import of BCK animations that animate fewer joints than the targeted BMD model; the remaining joints stay at rest.
 * `Already imported` is evaluated per target. Such files can be checked again to re-import them; only that file's BCK, BLK, BTP or BPK track is replaced, while the other formats in the same clip are kept;
 * The **BLS File** field is shown only when a BLK file is present in the list. Tracks are named from the BLS keys; without a usable BLS they are assigned in shape key order of the mesh. Missing BLS keys are imported on confirm (duplicate and conflicting keys are skipped).
@@ -21,7 +21,7 @@ Press **Export J3D Animations** button in the **Animations** panel. `File > Expo
 
 ### Sampling
 
-Exported animations are sampled over its action range, converted back to joint-local scale / rotation / translation, and fitted with cubic Hermite curves using as few keys as the tolerances allow (rotation 2e-4 rad, translation 0.01 units, scale 1e-4). The evaluated pose is sampled, so constraints, IK and drivers are baked. The loop mode stored in the animation entry is written; LOOP (repeat) clips use cyclic tangents across the loop seam.
+Exported animations are sampled over the range in the animation list (**Start** / **End**), converted back to joint-local scale / rotation / translation, and fitted with cubic Hermite curves using as few keys as the tolerances allow (rotation 2e-4 rad, translation 0.01 units, scale 1e-4). Looped BCK/BLK clips get their closing key one frame past the range. The evaluated pose is sampled, so constraints, IK and drivers are baked. LOOP (repeat) clips use cyclic tangents across the loop seam.
 
 ## Animation list
 
