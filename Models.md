@@ -7,7 +7,7 @@
    * **Import Meshes** imports the armature and mesh.
    * **Import Shaders** builds the full TEV preview; turning it off creates simple unlit texture previews. Such materials stay simple on BMD export unless a shader is imported into them.
    * **Import Shape Keys** scans the model folder and its sibling `bls` folder for the BLS that matches the imported mesh.
-   * **Import Animations** imports every BCK and BTP found in the model folder and the sibling `bck` / `btp` folders, plus BLK from `blk` when the BLS shape keys were imported successfully. BCK import is skipped for static one-joint models when the only bone is named like the mesh or is `world_root`. 
+   * **Import Animations** imports every BCK, BTP, BPK and BRK found in the model folder and the sibling `bck` / `btp` / `bpk` / `brk` folders, plus BLK from `blk` when the BLS shape keys were imported successfully. BCK import is skipped for static one-joint models when the only bone is named like the mesh or is `world_root`. 
    * The model is imported as one mesh object whose vertices keep the original BMD `VTX1` position order (`vertex i` is source position `i`).
 
 2. **Edit meshes / textures**
@@ -31,7 +31,7 @@ Only objects that carry BMD data (or are deformed by a BMD armature) are treated
 * Normals use a canonical layout instead of being globally sorted. Every corner is addressed by its `(vertex, normal)` pair, so the normal array keeps a stable order and index.
 * The importer stores the original per-corner normal indices, position order information and a topology hash on the mesh (`bmd_normal_index`, `bmd_normal_meta`). BMD export updates this metadata to the normal layout of the newly written file.
 * **All** textures in their original order with wrap / filter / LOD settings, including textures no material uses (e.g. eye textures swapped by texture animations). Duplicate names are allowed.
-* The complete material block (TEV stages, colour channels, texture matrices, fog, blend ...) is kept as JSON in the material custom property `bmd_material`.
+* The complete material block (TEV stages, color channels, texture matrices, fog, blend ...) is kept as JSON in the material custom property `bmd_material`.
 
 ### Index stability (important for the game)
 The game and its animations address textures, shapes and materials **by index**, so the exporter keeps them stable: shapes are written in their original shape-index order, materials in their original order, every texture of the imported model is written in its original position (even those no material uses, such as the eye frames), and shapes stay attached to their original joint. Imported materials without faces and shapes without geometry are written as placeholders instead of being dropped, so their indices do not shift. After a BMD export the armature's joint indices and rest data are refreshed automatically, so a later BCK export matches the file that was just written. Blender deletes images and materials that have no user when a file is saved, so imported images and materials get a *Fake User*. If a texture is still missing at export time, it is restored from the original BMD (the path is remembered at import, or set *Original BMD* in the export options); otherwise the export stops with an error instead of silently writing a shifted texture list that crashes the game.

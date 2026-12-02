@@ -62,11 +62,11 @@ Some texture slots in stage and character models contain no image data and no ma
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
 * *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
 * **Rebuild Material** regenerates the preview node graph from the active shader data without changing the stored MAT3 values or the material's texture slots. Use it to refresh a material whose preview nodes were created by an older add-on version or when the material is broken.
-* The **Textures** box in *BMD Material* section lists the material's texture slots and lets you change, add or remove textures used by this material.
-* **Shader Colors** edits the active shader's MAT3 colours: *Material Color*, the TEV colour registers **C0-C3** and the constant colours **K0-K3**.
-* **Shader Matrices** edits the texture matrices used by the shader: **Location X/Y**, **Rotation** and **Scale X/Y**. An edit updates both the MAT3 data and the preview nodes.
-* **Material Animation** lists animation tracks of the material. **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot, and **Material Color** adds a BPK track.
-* Removing a track with also deletes its keys from every animation of the material.
+* The **Textures** tab lists the material's texture slots and lets you change, add or remove textures used by this material.
+* **Colors** tab edits the active shader's MAT3 colors: *Material Color*, the TEV color registers **C0-C3** and the constant colors **K0-K3**.
+* **Matrices** tab edits the texture matrices used by the shader: **Location X/Y**, **Rotation** and **Scale X/Y**. A matrix can drive ordinary **UV** mapping or generated texture coordinates — **Pos**, **Normal**, **Binormal** or **Tangent** texGen.
+* **Material Animation** lists animation tracks of the material. **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot, **Material Color** adds a BPK track and **TEV Colors** opens the per-color submenu and adds one BRK track for the chosen color.
+* Removing a track also deletes its keys from every animation of the material.
 
 ## Limitations
 
