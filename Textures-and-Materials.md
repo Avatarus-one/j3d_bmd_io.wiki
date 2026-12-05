@@ -58,19 +58,18 @@ Some texture slots in stage and character models contain no image data and no ma
 
 ## Material tab -> *BMD Material*
 
-* **Create BMD Material** builds the preview nodes for a custom material. The button opens a menu with the render variants: *Opaque*, *Cutout* and *Translucent*. New materials become simple unlit texture previews; replace them with exported shaders.
+* **Create BMD Material** builds a simple unlit Opaque texture preview for a custom material. Use **Render Settings** to change it's blend type. Replace it with an exported shader.
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
 * *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
 * **Rebuild Material** regenerates the preview node graph from the active shader data without changing the stored MAT3 values or the material's texture slots. Use it to refresh a material whose preview nodes were created by an older add-on version or when the material is broken.
 * The **Textures** tab lists the material's texture slots and lets you change, add or remove textures used by this material.
 * **Colors** tab edits the active shader's MAT3 colors: *Material Color*, the TEV color registers **C0-C3** and the constant colors **K0-K3**.
-* **Matrices** tab edits the texture matrices used by the shader: **Location X/Y**, **Rotation** and **Scale X/Y**. A matrix can drive ordinary **UV** mapping or generated texture coordinates — **Pos**, **Normal**, **Binormal** or **Tangent** texGen.
-* **Material Animation** lists animation tracks of the material. **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots; picking one adds a BTP track for that slot, **Material Color** adds a BPK track and **TEV Colors** opens the per-color submenu and adds one BRK track for the chosen color.
+* **Matrices** tab edits the texture matrices used by the shader. A matrix can drive ordinary **UV** mapping or generated texture coordinates — **Pos**, **Normal**, **Binormal** or **Tangent** texGen.
+* The **Animation** tab lists animation tracks of the material; **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots (BTP). **Colors** opens the submenu with **Material Color** (BPK) and the TEV colors (BRK). **Texture Matrix** adds one BTK track for a normal matrix and **Post Texture Matrix** for a post matrix.
 * Removing a track also deletes its keys from every animation of the material.
 
 ## Limitations
 
-* **BMWR / BMWE models**: are modified at runtime, the game replaces the material's render mode with **Cutout**, Alpha Ref = 128 and adds one more texgen and TEV stage to every material for warp effect, so the material's own Render Mode selected in Blender has no effect in the game.
-* EEVEE sorts transparent surfaces per object, so models with many translucent materials may render in the wrong order. The **Dithered Translucency** checkbox in the *Utility* section switches every material whose shader or **Render Mode** is *Translucent* to the *Dithered* surface method.
+* **BMWR / BMWE models**: are modified at runtime, the game replaces the material's render mode with **Cutout**, Alpha Ref = 128 and adds one more texgen and TEV stage to every material for warp effect, so the material's own Blend settings selected in Blender have no effect in the game.
 
 [Home](Home)

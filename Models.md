@@ -7,7 +7,7 @@
    * **Import Meshes** imports the armature and mesh.
    * **Import Shaders** builds the full TEV preview; turning it off creates simple unlit texture previews. Such materials stay simple on BMD export unless a shader is imported into them.
    * **Import Shape Keys** scans the model folder and its sibling `bls` folder for the BLS that matches the imported mesh.
-   * **Import Animations** imports every BCK, BTP, BPK and BRK found in the model folder and the sibling `bck` / `btp` / `bpk` / `brk` folders, plus BLK from `blk` when the BLS shape keys were imported successfully. BCK import is skipped for static one-joint models when the only bone is named like the mesh or is `world_root`. 
+   * **Import Animations** imports every BCK, BTP, BPK, BRK and BTK found in the model folder and the sibling `bck` / `btp` / `bpk` / `brk` / `btk` folders, plus BLK from `blk` when the BLS shape keys were imported successfully. BCK import is skipped for static one-joint models when the only bone is named like the mesh or is `world_root`. 
    * The model is imported as one mesh object whose vertices keep the original BMD `VTX1` position order (`vertex i` is source position `i`).
 
 2. **Edit meshes / textures**
@@ -22,7 +22,9 @@
 
 ## BMD detection and custom meshes
 
-Only objects that carry BMD data (or are deformed by a BMD armature) are treated as J3D models. For a new mesh, select it and press **Initialize as BMD** in the **Utility** section. The operator adds the BMD metadata and armature, when it has none. For a collision mesh, select a custom mesh and press **Initialize as KCL**.
+Only objects that carry BMD data (or are deformed by a BMD armature) are treated as J3D models. 
+* For a new mesh, select it and press **Initialize as BMD** in the **Utility** section. The operator adds the BMD metadata and armature when it has none, then collects the Image Texture nodes into the J3D **Textures** list and writes their indices into the materials' metadata. 
+* For a new collision mesh, select a custom mesh and press **Initialize as KCL**.
 
 ## What is preserved
 * Joint order, hierarchy and parameters of unchanged bones, INF1 flags (Maya mode on Uri). Animations address joints by index, so the order matters.

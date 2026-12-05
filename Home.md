@@ -1,6 +1,16 @@
-# J3D BMD / BCK / BLS / BLK / BTP / BPK / BRK Import & Export for Blender (Zelda: Twilight Princess / Dusklight)
+# J3D Import & Export for Blender (Zelda: Twilight Princess / Dusklight)
 
-Imports and exports Nintendo J3D models (`.bmd`, `.bdl` read-only), joint animations (`.bck`), texture-pattern animations (`.btp`), material-colour animations (`.bpk`), TEV colour animations (`.brk`), collision (`.kcl`), shape keys (`.bls`) and shape-key animations (`.blk`).
+This add-on supports:
+
+* Nintendo J3D models (`.bmd`, `.bdl` read-only)
+* Shape keys (`.bls`) 
+* Joint animations (`.bck`)
+* Shape key animations (`.blk`)
+* Texture pattern animations (`.btp`)
+* Material color animations (`.bpk`)
+* TEV color animations (`.brk`)
+* Texture matrix animations (`.btk`)
+* Collision (`.kcl`)
 
 ## Documentation
 
