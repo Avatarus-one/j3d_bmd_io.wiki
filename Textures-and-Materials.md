@@ -65,6 +65,7 @@ Some texture slots in stage and character models contain no image data and no ma
 * The **Textures** tab lists the material's texture slots and lets you change, add or remove textures used by this material.
 * **Colors** tab edits the active shader's MAT3 colors: *Material Color*, the TEV color registers **C0-C3** and the constant colors **K0-K3**.
 * **Matrices** tab edits the texture matrices used by the shader. A matrix can drive ordinary **UV** mapping or generated texture coordinates — **Pos**, **Normal**, **Binormal** or **Tangent** texGen.
+* **Indirect** tab shows the indirect effects used by the material's TEV stages. **Add Effect** lists the material's used TEV stages. Each effect selects its **Indirect Stage** and **Matrix**. The **Show all Effects**, **Show all Stages** and **Show all Matrices** checkboxes reveal the unused entries: all 16 TEV mappings, all 4 stages and all 3 matrices.
 * The **Animation** tab lists animation tracks of the material; **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots (BTP). **Colors** opens the submenu with **Material Color** (BPK) and the TEV colors (BRK). **Texture Matrix** adds one BTK track for a normal matrix and **Post Texture Matrix** for a post matrix.
 * Removing a track also deletes its keys from every animation of the material.
 
