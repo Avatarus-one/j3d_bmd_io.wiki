@@ -62,6 +62,7 @@ Some texture slots in stage and character models contain no image data and no ma
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
 * *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
 * **Rebuild Material** regenerates the preview node graph from the active shader data without changing the stored MAT3 values or the material's texture slots. Use it to refresh a material whose preview nodes were created by an older add-on version or when the material is broken.
+* **Render Settings** section edits the render state stored in the material's MAT3 block.
 * The **Textures** tab lists the material's texture slots and lets you change, add or remove textures used by this material.
 * **Colors** tab edits the active shader's MAT3 colors: *Material Color*, the TEV color registers **C0-C3** and the constant colors **K0-K3**.
 * **Matrices** tab edits the texture matrices used by the shader. A matrix can drive ordinary **UV** mapping or generated texture coordinates — **Pos**, **Normal**, **Binormal** or **Tangent** texGen.

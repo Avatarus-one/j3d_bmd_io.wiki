@@ -30,6 +30,15 @@ Exported animations are sampled over the range in the animation list (**Start** 
 
 The **Animations** section in the J3D sidebar lists the clips of the active mesh/armature. BCK, BLK, BTP, BPK, BRK and BTK files with the same base name are combined into one clip only when their duration and loop mode also match. Selecting a clip applies its range and assigns its armature, shape-key and material actions, so new keyframes are written to the selected clip. Switching to another mesh/armature also applies that target's active clip range. Duplicating an imported mesh with its armature retargets the clip list to the new objects and gives it independent action copies.
 
+## Copy Animation
+
+The **Copy Animation** button in the **Animations** panel copies tracks from the active clip into a new clip or existing one.
+
+* **Source Animation** selects the clip to copy from.
+* **Destination** selects a target: **New Animation**, **Same Animation** and a list of clips of the current armature.
+* **Source Tracks** and **Result Tracks** show the selected and resulting track groups side by side. Tracks that already exist in the destination are disabled to avoid overwriting them.
+* Each material group let's you change the target material. It lists the materials used within the current armature only.
+
 ## BCK
 
 Imported BMDs use their original joint, so bones added or removed later do not make the model incompatible; a custom armature uses its current bone count. An animation with more joints than the model is rejected. Each animation creates a new action. The BCK curves are fitted with sparse Bezier keys. 
