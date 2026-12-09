@@ -26,6 +26,14 @@ Only objects that carry BMD data (or are deformed by a BMD armature) are treated
 * For a new mesh, select it and press **Initialize as BMD** in the **Utility** section. The operator adds the BMD metadata and armature when it has none, then collects the Image Texture nodes into the J3D **Textures** list and writes their indices into the materials' metadata. 
 * For a new collision mesh, select a custom mesh and press **Initialize as KCL**.
 
+## Attachment
+
+The **Attachment** section in **Utility** allows parenting BMD armatures to each other and provides automatic presets for some models that require non-zero transforms.
+
+* **Attach Armature**: choose the armature to attach the current selection to, then select a bone in the 3D View. Hold `Alt` to keep the current position and rotation instead of snapping to the bone.
+* **Detach Armature** removes the constraints for selected armatures and resets them to the origin.
+* **Offsets** allows editing Location and Rotation offset for attached armature manually or by selecting a preset. Select a preset first for automatic attachment to the correct bone.
+
 ## What is preserved
 * Joint order, hierarchy and parameters of unchanged bones, INF1 flags (Maya mode on Uri). Animations address joints by index, so the order matters.
 * Original joint and material names are kept, and manual bone renames are exported. Blender's automatic `.001` duplicate suffix is stripped on export; duplicated bones/materials keep the original name (J3D addresses them by index).
