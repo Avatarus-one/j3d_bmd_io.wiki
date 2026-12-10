@@ -39,6 +39,16 @@ The **Copy Animation** button in the **Animations** panel copies tracks from the
 * **Source Tracks** and **Result Tracks** show the selected and resulting track groups side by side. Tracks that already exist in the destination are disabled to avoid overwriting them.
 * Each material group let's you change the target material. It lists the materials used within the current armature only.
 
+## Retarget Animations
+
+Use **Retarget Animations** in the **Animations** panel to transfer the active model's animation tracks to another armature.
+
+* Select the **Target Armature** and choose the animation formats to transfer.
+* Mappings are filled automatically by matching names. Manual editing is also available.
+* **Rewrite existing** is off by default: formats already present on the target clip are skipped. Enable it to replace them.
+* **Proportional Retargeting** adapts bone translation for armatures with different proportions. **Compensate root motion** scales root movement using the target/source rest height.
+* Use **Retargeted Animations** list to choose which ones are transferred.
+
 ## BCK
 
 Imported BMDs use their original joint, so bones added or removed later do not make the model incompatible; a custom armature uses its current bone count. An animation with more joints than the model is rejected. Each animation creates a new action. The BCK curves are fitted with sparse Bezier keys. 
