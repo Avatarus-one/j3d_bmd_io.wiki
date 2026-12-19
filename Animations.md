@@ -55,7 +55,7 @@ Imported BMDs use their original joint, so bones added or removed later do not m
 * BCK tracks are mapped to bones by `bmd_index`. Duplicated bones (which copy the index) are detected: the original bone keeps the track, the duplicate is left at rest and reported. Stale or missing indices are reported instead of silently animating the wrong bone.
 * Any skeleton edit is safe for the next BCK export: new, duplicated and reparented bones get fresh indices and parent links, and `bmd_bone_names`/`bmd_local`/`bmd_rest` are refreshed. Stored shape-node joint indices are remapped as well. Parents always precede their children, so the exported joint order is valid for BMD and BCK files.
 * Joints with a non-uniform rest scale are handled: the stored joint-local transform is used for unchanged bones, so the animation is not scaled twice. In Maya mode a joint that does not inherit its parent's scale gets `Inherit Scale: None` on its bone. Negative joint scales are preserved.
-* A Blender pose bone cannot store the shear produced by rotating a non-uniformly scaled joint. Such channels are approximated (the importer/exporter reports a warning); unchanged bones and uniform scales are exact.
+* A Blender pose bone cannot store the shear produced by rotating a non-uniformly scaled joint. Such channels are approximated; unchanged bones and uniform scales are exact.
 
 ## BTP
 

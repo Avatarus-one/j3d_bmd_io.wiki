@@ -10,7 +10,14 @@ This add-on supports:
 * Material color animations (`.bpk`)
 * TEV color animations (`.brk`)
 * Texture matrix animations (`.btk`)
+* Textures (`.bti`)
 * Collision (`.kcl`)
+
+## Features
+* Animation tools for copying and retargeting tracks between clips and armatures, material track editing and live BTP/BPK/BRK/BTK preview.
+* Parenting different BMD armatures to each other.
+* Material editing with **BMD Material** tab and **BMD TEV Stage Editor** node graph, material import and export as JSON files.
+
 
 ## Documentation
 

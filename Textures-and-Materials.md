@@ -14,6 +14,7 @@ The BMD exporter reads the **Textures** list in J3D side panel and BMD texture s
 * I4 / I8 and IA4 / IA8 textures are intensity masks, not color: GX samples their RGB as the raw intensity. The importer marks them **Non-Color**. That keeps the TEV value equal to the stored byte, matching the game; their alpha stays raw either way.
 
 ## Texture formats (GX)
+
 | Format | Bits/px | Colors | Alpha | Notes |
 | --- | --- | --- | --- | --- |
 | **CMPR** | 4 | 4×4 blocks, two RGB565 endpoints + two mixed colors | 1-bit transparency | DXT1-like block compression; smallest files, slight banding |
@@ -29,6 +30,7 @@ The BMD exporter reads the **Textures** list in J3D side panel and BMD texture s
 | **C14X2** | 16 | 16,384 palette entries | From palette | Octree-quantized from RGBA; 14-bit index + 2 unused bits |
 
 ## External textures (`STG_00/texc`)
+
 Some `Stage` models keep their texture pixels outside the BMD. In `TEX1`, such an entry has `imageOffset = 0`; the game loads the picture at runtime from the stage's `texc` folder (for example `STG_00/texc/texture.bti`). The BMD still stores the sampling settings (wrap mode, filters, LOD, size) and the material bindings.
 
 On import the add-on searches for the textures automatically:
@@ -54,21 +56,60 @@ Some texture slots in stage and character models contain no image data and no ma
 # Materials
 
 * Copying a BMD material gives the copy its own MAT3 data. Shader edits, texture changes and shader presets on one copy does not affect the other, and the copy exports under its own material name. Material animation tracks belong to the original: a copy loses its **Texture Index** fields and action assignment, while the original keeps its keys.
-* Assigning a material to another model keeps its shader. If it has material animation tracks, the target model always gets a copy without those tracks, even when the **Textures** match. Meshes that share one armature are one model and may keep a single material when its textures match that armature; different models always get separate copies. If the textures don't match, the copy also gets different texture indices. Missing textures become empty slots; if they exist on another model, a dialog lets you choose which to transfer. After all textures are transferred and the copy's texture indices match the original, the copy is replaced by the original in every slot; the unused copy datablock is purged on the next load. This is not done immediately because Blender 4.5 can crash in its icon-preview job when a material is removed while that job is running. The copy stays only if the original has animation tracks and the models have different armatures. Changing the order of **Textures** list while having a shared material will also create a copy of it to avoid reordering it for other models.
+* Assigning a material to another model keeps its shader. If it has material animation tracks, the target model always gets a copy without those tracks, even when the **Textures** match. Meshes that share one armature are one model and may keep a single material when its textures match that armature; different models always get separate copies. If the textures don't match, the copy also gets different texture indices. Missing textures become empty slots; if they exist on another model, a dialog lets you choose which to transfer. Changing the order of **Textures** list while having a shared material will also create a copy of it to avoid reordering it for other models.
+* Every BMD material has an editable **BMD TEV Stage Editor** node graph in addition to its preview material nodes. Editing material properties or TEV Stage Editor nodes keeps the MAT3 data, TEV graph and preview material in sync.
 
 ## Material tab -> *BMD Material*
 
-* **Create BMD Material** builds a simple unlit Opaque texture preview for a custom material. Use **Render Settings** to change it's blend type. Replace it with an exported shader.
+* **Create BMD Material** builds a new material with 1 TEV Stage and its editable TEV graph. Use **Render Settings** to change its blend type.
 * *Export Shader* writes the material's MAT3 data as a `json` preset.
-* *Import Shader* reads `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of it's original shader.
-* **Rebuild Material** regenerates the preview node graph from the active shader data without changing the stored MAT3 values or the material's texture slots. Use it to refresh a material whose preview nodes were created by an older add-on version or when the material is broken.
-* **Render Settings** section edits the render state stored in the material's MAT3 block.
+* *Import Shader* reads a `json` shader file and replaces the material's current shader. Matched textures are resolved automatically; textures the model does not have are added as empty slots. Copy the material first if you need to keep a backup of its original shader.
+* **Rebuild Material** regenerates the TEV Stage Editor graph and the preview node graph from the active shader data without changing the stored MAT3 values or the material's texture slots. Use it to refresh a material whose preview nodes or TEV stage graph were created by an older add-on version or when the material is broken. **Rebuild All Materials** in the **Utility** section does the same for all assigned BMD materials in the scene.
+* **Render Settings** section edits the render state stored in the material's MAT3 block. Its preset menu applies a blend preset: **Opaque**, **Cutout**, **Translucent**, **Additive**, **Subtract** or **Replace**. The available sub-panels are:
+  * **Blend** — blend mode, source/destination factors and logic operation.
+  * **Alpha Compare** — compare toggles and reference values for both compare stages, plus the combine operation.
+  * **Depth** — depth test, depth function, depth write and early depth compare.
+  * **NBT Scale** — enable and scale X/Y/Z.
+  * **Fog** — enable fog, fog type, center, start/end/near/far Z, color and the 10 range-adjustment values.
+  * **Color Channels** — per-channel enable, material/vertex and ambient/vertex source toggles, the 8 light mask bits, diffuse function and attenuation function for Color 0, Alpha 0, Color 1 and Alpha 1.
+  * **Light Colors** — enable and color for each of the 8 material lights.
+  * **Misc** — **Backface** culling, **Frontface** culling and **Dither**.
 * The **Textures** tab lists the material's texture slots and lets you change, add or remove textures used by this material.
-* **Colors** tab edits the active shader's MAT3 colors: *Material Color*, the TEV color registers **C0-C3** and the constant colors **K0-K3**.
+* **Colors** tab edits the active shader's MAT3 colors: **Material Color** and **Ambient Color**, the TEV color registers **C0, C1, C2, Prev** and the constant colors **K0-K3**. The **Swap Tables** sub-panel lists the TEV color swap tables.
 * **Matrices** tab edits the texture matrices used by the shader. A matrix can drive ordinary **UV** mapping or generated texture coordinates — **Pos**, **Normal**, **Binormal** or **Tangent** texGen.
-* **Indirect** tab shows the indirect effects used by the material's TEV stages. **Add Effect** lists the material's used TEV stages. Each effect selects its **Indirect Stage** and **Matrix**. The **Show all Effects**, **Show all Stages** and **Show all Matrices** checkboxes reveal the unused entries: all 16 TEV mappings, all 4 stages and all 3 matrices.
 * The **Animation** tab lists animation tracks of the material; **Add Track** lists the available material animation types. **Texture Index** opens the material texture slots (BTP). **Colors** opens the submenu with **Material Color** (BPK) and the TEV colors (BRK). **Texture Matrix** adds one BTK track for a normal matrix and **Post Texture Matrix** for a post matrix.
 * Removing a track also deletes its keys from every animation of the material.
+
+## TEV Stage Editor
+
+Every BMD material has an editable TEV stage node graph. Choose **BMD TEV Stage Editor** in a Node Editor's tree selector, or press `F3` and run **TEV Stage Editor** while the material is active.
+
+### Overview
+
+* Each TEV stage is contained within a frame named `TEV Stage N`. Input nodes show their current source and expose the relevant fields; output nodes choose the destination register.
+* Enable **Show Stage Connections** in the editor header or context menu to show the register links between stages.
+* The graph and the *BMD Material* panel edit the same MAT3 data: changes update the preview immediately. Use **Rebuild Material** only to regenerate a broken or outdated graph.
+* Native **Mute** (hotkey M) on a stage frame or branch node temporarily deactivates that branch in the preview without deleting the stored MAT3 data.
+
+### Editing stages
+
+* **Inputs**: click an input node's source menu to choose **Texture**/**Texture Alpha**, **Raster**/**Raster Alpha**, **C0-C2**, **Prev**, **K0-K3** or GX constants, **Zero**/**Half**/**One**. Texture inputs choose the material texture slot, the texcoord source (`UV#`, `Pos`, `Normal`, `Binormal`, `Tangent`) and the texture matrix. Raster inputs choose the GX raster channel, toggle vertex color/ambient usage and edit material/ambient colors inline.
+* **Math**: the **Lerp** node switches between Lerp and Compare; **Operation** picks Add/Subtract; **Bias** picks None/`+0.5`/`-0.5`; **Scale** picks x1/x2/x4/x0.5; **Clamp** toggles color clamping.
+* **Outputs**: each output node selects **Prev**, **C0**, **C1** or **C2** independently for color and alpha.
+
+### Stage tools
+
+* The editor header and context menu provide **Add TEV Stage**, **Copy TEV Stage Data** / **Paste TEV Stage Data**, and **Stage Order** with **Move Stage Up** / **Move Stage Down** or direct move to another stage. `Ctrl+Up` / `Ctrl+Down` in the Node Editor moves the active stage up or down.
+* Stage copy/paste copies TEV stage data (inputs, math, outputs, order and indirect data) and remaps texture references when possible.
+* The Node Editor **Add** menu adds helper nodes: **Texture Matrix**, **Swap Table**, **Indirect Effect**, **Indirect Map** and **Indirect Matrix**.
+
+### Helper nodes
+
+* **Texture Matrix**: choose an existing matrix, copy/paste/reset it, remove it, or edit its fields. Its output feeds texture inputs. Mirrors the **Matrices** tab.
+* **Swap Table**: choose swap table and map output `R`/`G`/`B`/`A` to source channels; add/remove tables. Its output feeds the texture/raster swap pins. Mirrors the **Colors** tab Swap Tables.
+* **Indirect Effect**: configures the per-stage indirect setup.
+* **Indirect Map**: selects the map slot, the material texture sampled by the lookup, the **TexGen** (MAT3 `texCoord` entry used by the Indirect stage) and horizontal/vertical coordinate scale.
+* **Indirect Matrix**: selects one of indirect matrices, its preset and scale exponent, and edits the 2x3 matrix values.
 
 ## Limitations
 
